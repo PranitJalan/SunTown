@@ -9,7 +9,9 @@ extends CharacterBody2D
 
 var jump := false
 var direction := 1
+var is_wall_sliding = false
 
+@export var wall_slide_speed := 60
 
 func _process(delta: float) -> void:
 	get_input()
@@ -19,15 +21,21 @@ func _process(delta: float) -> void:
 
 
 func animate():
-	if direction:
+	
+	if is_wall_sliding:
+		animated_sprite_2d.play("wall slide")
+		animated_sprite_2d.flip_h = direction < 0
+	elif velocity.y < 0:
+		animated_sprite_2d.play("jump")
+	elif velocity.y > 0:
+		animated_sprite_2d.play("fall")
+	elif direction:
 		animated_sprite_2d.play("run")
 		animated_sprite_2d.flip_h = direction < 0
 	else:
 		animated_sprite_2d.play("default")
-	if velocity.y < 0:
-		animated_sprite_2d.play("jump")
-	elif velocity.y > 0:
-		animated_sprite_2d.play("fall")
+	
+	
 
 func get_input():
 	direction = Input.get_axis("left", "right")
@@ -40,8 +48,14 @@ func move(delta):
 		velocity.x = move_toward(velocity.x, max_speed*direction, acceleration*delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, friction*delta)
-	if not is_on_floor():
+	
+	var normal = get_wall_normal()
+	is_wall_sliding = is_on_wall_only() and velocity.y >= 0 and direction and direction == -normal.x
+	
+	if is_wall_sliding:
+		velocity.y = move_toward(velocity.y, wall_slide_speed, gravity*delta)
+	elif not is_on_floor():
 		velocity.y += gravity*delta
-	elif jump:
+	if jump and is_on_floor():
 		velocity.y -= jump_strength
 	jump = false
