@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dhit6bsqyoke7" path="res://scenes/enemy.tscn" id="5_ppgk2"]
 [ext_resource type="Script" uid="uid://cr4ljeawcvb2o" path="res://scripts/void.gd" id="6_2r41h"]
 [ext_resource type="PackedScene" uid="uid://dnmxow2hx4e3m" path="res://scenes/checkpoint.tscn" id="7_klq6b"]
+[ext_resource type="PackedScene" uid="uid://2laqc3usiukp" path="res://scenes/gem.tscn" id="8_b121j"]
+[ext_resource type="Texture2D" uid="uid://x0sclgsi7ssx" path="res://assets/Misc/Sunnyland items/Spritesheets/gem.png" id="9_8c41q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w7c3h"]
 texture = ExtResource("1_2q6dc")
@@ -187,6 +189,23 @@ sources/0 = SubResource("TileSetAtlasSource_w7c3h")
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qr5sa"]
 distance = -337.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afmmk"]
+bg_color = Color(0.043137256, 0.043137256, 0.043137256, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_8c41q"]
+
+[sub_resource type="GDScript" id="GDScript_8c41q"]
+script/source = "extends Label
+
+
+func _process(delta: float) -> void:
+	text = str(get_tree().get_first_node_in_group(\"player\").gems)
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olg7q"]
+atlas = ExtResource("9_8c41q")
+region = Rect2(0.82002544, 0, 13.2955065, 13)
+
 [node name="level" type="Node2D" unique_id=99911327]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1630598452]
@@ -232,5 +251,41 @@ position = Vector2(-42, 161)
 
 [node name="Area2D3" parent="." unique_id=942095397 instance=ExtResource("7_klq6b")]
 position = Vector2(-86, 160)
+
+[node name="Area2D4" parent="." unique_id=2029361829 instance=ExtResource("8_b121j")]
+position = Vector2(-104, 165)
+
+[node name="Area2D5" parent="." unique_id=1655435583 instance=ExtResource("8_b121j")]
+position = Vector2(-238, 166)
+
+[node name="Area2D6" parent="." unique_id=107507967 instance=ExtResource("8_b121j")]
+position = Vector2(-435, 148)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1557886896]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=518764601]
+offset_right = 219.0
+offset_bottom = 99.0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer" unique_id=273071187]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_afmmk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Panel" unique_id=919393979]
+layout_mode = 0
+offset_right = 126.0
+offset_bottom = 63.0
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Panel/HBoxContainer" unique_id=596259615]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_8c41q")
+theme_override_font_sizes/font_size = 43
+text = "45"
+script = SubResource("GDScript_8c41q")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/Panel/HBoxContainer" unique_id=98619304]
+layout_mode = 2
+texture = SubResource("AtlasTexture_olg7q")
+expand_mode = 3
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

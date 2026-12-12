@@ -10,7 +10,7 @@ var respawn : Vector2
 var jump := false
 var direction := 1
 var is_wall_sliding = false
-
+var gems = 0
 @export var wall_slide_speed := 60
 @export var wall_x := 150
 func _ready():
