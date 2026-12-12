@@ -12,13 +12,14 @@ var direction := 1
 var is_wall_sliding = false
 
 @export var wall_slide_speed := 60
-
-func _process(delta: float) -> void:
+@export var wall_x := 150
+func _physics_process(delta: float) -> void:
 	get_input()
 	move(delta)
 	move_and_slide()
-	animate()
 
+func _process(delta: float) -> void:
+	animate()
 
 func animate():
 	
@@ -56,6 +57,12 @@ func move(delta):
 		velocity.y = move_toward(velocity.y, wall_slide_speed, gravity*delta)
 	elif not is_on_floor():
 		velocity.y += gravity*delta
-	if jump and is_on_floor():
-		velocity.y -= jump_strength
+	
+	
+	if jump:
+		if is_wall_sliding:
+			velocity.x = normal.x * wall_x
+			velocity.y -= jump_strength
+		elif is_on_floor():
+			velocity.y -= jump_strength
 	jump = false

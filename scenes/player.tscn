@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://ba3bjgvnxwmnx" path="res://assets/Characters/Foxy/run/sprites/f-04.png" id="9_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://b8lehonoy5ler" path="res://assets/Characters/Foxy/run/sprites/f-05.png" id="10_oprun"]
 [ext_resource type="Texture2D" uid="uid://jb2pfuahhe67" path="res://assets/Characters/Foxy/run/sprites/f-06.png" id="11_a8ls1"]
-[ext_resource type="Texture2D" uid="uid://bast1b6ythkuj" path="res://assets/Characters/Foxy/Wall Grab/sprites/f-02.png" id="15_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://gokqwdcmde0u" path="res://assets/Characters/Foxy/Wall Grab/sprites/f-01.png" id="14_f1ej7"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
 animations = [{
@@ -75,7 +75,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("15_a8ls1")
+"texture": ExtResource("14_f1ej7")
 }],
 "loop": 0,
 "name": &"wall slide",
