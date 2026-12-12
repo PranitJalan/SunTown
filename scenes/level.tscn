@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://xgava3oifsss" path="res://assets/environment/Background/back.png" id="3_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://mm04taqs8u0l" path="res://assets/environment/Background/middle.png" id="4_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://dhit6bsqyoke7" path="res://scenes/enemy.tscn" id="5_ppgk2"]
+[ext_resource type="Script" uid="uid://cr4ljeawcvb2o" path="res://scripts/void.gd" id="6_2r41h"]
+[ext_resource type="PackedScene" uid="uid://dnmxow2hx4e3m" path="res://scenes/checkpoint.tscn" id="7_klq6b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w7c3h"]
 texture = ExtResource("1_2q6dc")
@@ -182,6 +184,9 @@ physics_layer_0/collision_layer = 1
 physics_layer_1/collision_layer = 2
 sources/0 = SubResource("TileSetAtlasSource_w7c3h")
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qr5sa"]
+distance = -337.0
+
 [node name="level" type="Node2D" unique_id=99911327]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1630598452]
@@ -215,3 +220,17 @@ position = Vector2(96, -149)
 
 [node name="Node2D2" parent="." unique_id=1410284292 instance=ExtResource("5_ppgk2")]
 position = Vector2(276, 144)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=65543952]
+script = ExtResource("6_2r41h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=238946217]
+shape = SubResource("WorldBoundaryShape2D_qr5sa")
+
+[node name="Area2D2" parent="." unique_id=548997489 instance=ExtResource("7_klq6b")]
+position = Vector2(-42, 161)
+
+[node name="Area2D3" parent="." unique_id=942095397 instance=ExtResource("7_klq6b")]
+position = Vector2(-86, 160)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

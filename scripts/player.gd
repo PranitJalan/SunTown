@@ -6,13 +6,15 @@ extends CharacterBody2D
 @export var max_speed := 1000
 @export var jump_strength := 250
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+var respawn : Vector2
 var jump := false
 var direction := 1
 var is_wall_sliding = false
 
 @export var wall_slide_speed := 60
 @export var wall_x := 150
+func _ready():
+	respawn = position
 func _physics_process(delta: float) -> void:
 	get_input()
 	move(delta)
@@ -38,7 +40,8 @@ func animate():
 	
 	
 func die():
-	get_tree().reload_current_scene()
+	position = respawn
+	velocity = Vector2.ZERO
 func get_input():
 	direction = Input.get_axis("left", "right")
 	if Input.is_action_just_pressed("jump"):
