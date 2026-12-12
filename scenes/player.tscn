@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dt61xgfgpbny7"]
+
+[ext_resource type="Script" uid="uid://c0fmil4lukm82" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://ddcv1n5y7ktc2" path="res://assets/Characters/Foxy/idle/sprites/f-01.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://twkykqeqswlu" path="res://assets/Characters/Foxy/idle/sprites/f-02.png" id="3_fjrip"]
+[ext_resource type="Texture2D" uid="uid://ct5yxntl4axop" path="res://assets/Characters/Foxy/idle/sprites/f-03.png" id="4_smehm"]
+[ext_resource type="Texture2D" uid="uid://xx1e81423pef" path="res://assets/Characters/Foxy/idle/sprites/f-04.png" id="5_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://bcnyyxsf5j3o" path="res://assets/Characters/Foxy/run/sprites/f-01.png" id="6_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://bsdg5jgwydtc" path="res://assets/Characters/Foxy/jump/sprites/f-02.png" id="6_jej6c"]
+[ext_resource type="Texture2D" uid="uid://th5g74aw6n0f" path="res://assets/Characters/Foxy/run/sprites/f-02.png" id="7_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://u6hyvug372ek" path="res://assets/Characters/Foxy/jump/sprites/f-01.png" id="7_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://dbj2t2gk7htvs" path="res://assets/Characters/Foxy/run/sprites/f-03.png" id="8_jej6c"]
+[ext_resource type="Texture2D" uid="uid://ba3bjgvnxwmnx" path="res://assets/Characters/Foxy/run/sprites/f-04.png" id="9_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://b8lehonoy5ler" path="res://assets/Characters/Foxy/run/sprites/f-05.png" id="10_oprun"]
+[ext_resource type="Texture2D" uid="uid://jb2pfuahhe67" path="res://assets/Characters/Foxy/run/sprites/f-06.png" id="11_a8ls1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fjrip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_smehm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ur7pv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jej6c")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_f1ej7")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d2wvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3v2ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jej6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_oprun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_a8ls1")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yv1b8"]
+radius = 8.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=98211977]
+script = ExtResource("1_qlg0r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=131917571]
+sprite_frames = SubResource("SpriteFrames_qr5sa")
+animation = &"fall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575787125]
+position = Vector2(-1, 8)
+shape = SubResource("CircleShape2D_yv1b8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1873933152]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
