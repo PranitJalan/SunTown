@@ -37,7 +37,8 @@ func animate():
 		animated_sprite_2d.play("default")
 	
 	
-
+func die():
+	get_tree().reload_current_scene()
 func get_input():
 	direction = Input.get_axis("left", "right")
 	if Input.is_action_just_pressed("jump"):
