@@ -23,4 +23,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	print("here")
 	if body.is_in_group("player"):
 		print("killed")
-		body.die()
+		body.health -= 20

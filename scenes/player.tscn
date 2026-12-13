@@ -14,6 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://b8lehonoy5ler" path="res://assets/Characters/Foxy/run/sprites/f-05.png" id="10_oprun"]
 [ext_resource type="Texture2D" uid="uid://jb2pfuahhe67" path="res://assets/Characters/Foxy/run/sprites/f-06.png" id="11_a8ls1"]
 [ext_resource type="Texture2D" uid="uid://gokqwdcmde0u" path="res://assets/Characters/Foxy/Wall Grab/sprites/f-01.png" id="14_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://7lkcu0v0hpyk" path="res://assets/Life Bars/Big Bars/1.png" id="15_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://m3gme2oxdcxp" path="res://assets/Life Bars/Big Bars/3.png" id="16_fulsm"]
+[ext_resource type="Texture2D" uid="uid://bwkui0c5y4mnd" path="res://assets/Life Bars/Big Bars/4.png" id="17_4r5pv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
 animations = [{
@@ -85,6 +88,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_yv1b8"]
 radius = 8.0
 
+[sub_resource type="Gradient" id="Gradient_qfm1y"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.8627451, 0.28627452, 0.28627452, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qr5sa"]
+gradient = SubResource("Gradient_qfm1y")
+width = 285
+height = 9
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=98211977]
 script = ExtResource("1_qlg0r")
 
@@ -99,3 +111,37 @@ shape = SubResource("CircleShape2D_yv1b8")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1873933152]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=165989994]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=126528917]
+offset_left = 759.0
+offset_top = 18.0
+offset_right = 799.0
+offset_bottom = 58.0
+scale = Vector2(3, 3)
+texture = ExtResource("15_qfm1y")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1515017432]
+offset_left = 879.00006
+offset_top = 18.0
+offset_right = 919.00006
+offset_bottom = 58.0
+scale = Vector2(3, 3)
+texture = ExtResource("16_fulsm")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer" unique_id=63850184]
+offset_left = 998.0
+offset_top = 18.0
+offset_right = 1038.0
+offset_bottom = 58.0
+scale = Vector2(3, 3)
+texture = ExtResource("17_4r5pv")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1580957122]
+offset_left = 822.0
+offset_top = 70.0
+offset_right = 1107.0
+offset_bottom = 79.0
+value = 100.0
+texture_progress = SubResource("GradientTexture2D_qr5sa")

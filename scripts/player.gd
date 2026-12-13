@@ -11,14 +11,23 @@ var jump := false
 var direction := 1
 var is_wall_sliding = false
 var gems = 0
+var health = 100
 @export var wall_slide_speed := 60
 @export var wall_x := 150
+@onready var texture_progress_bar: TextureProgressBar = $CanvasLayer/TextureProgressBar
+
+
+
 func _ready():
 	respawn = position
 func _physics_process(delta: float) -> void:
 	get_input()
 	move(delta)
 	move_and_slide()
+	texture_progress_bar.value = health
+	if health < 1:
+		die()
+
 
 func _process(delta: float) -> void:
 	animate()
@@ -41,6 +50,7 @@ func animate():
 	
 func die():
 	position = respawn
+	health = 100
 	velocity = Vector2.ZERO
 func get_input():
 	direction = Input.get_axis("left", "right")
