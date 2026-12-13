@@ -12,6 +12,16 @@ func _on_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://scenes/level.tscn\")
 "
 
+[sub_resource type="GDScript" id="GDScript_ekxnf"]
+script/source = "extends Button
+
+
+
+
+func _on_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/credits.tscn\")
+"
+
 [node name="Control" type="Control" unique_id=1769994441]
 layout_mode = 3
 anchors_preset = 15
@@ -59,10 +69,10 @@ text = "SUNTOWN"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1919129337]
 layout_mode = 0
-offset_left = 518.0
+offset_left = 489.0
 offset_top = 293.0
-offset_right = 647.0
-offset_bottom = 446.0
+offset_right = 677.0
+offset_bottom = 447.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1036022641]
 layout_mode = 2
@@ -76,4 +86,13 @@ text = "PLAY"
 flat = true
 script = SubResource("GDScript_1xuie")
 
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=289150940]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "CREDITS"
+flat = true
+script = SubResource("GDScript_ekxnf")
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="MarginContainer/VBoxContainer/Button" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button2" to="MarginContainer/VBoxContainer/Button2" method="_on_pressed"]

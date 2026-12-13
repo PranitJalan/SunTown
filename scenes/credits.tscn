@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b7ui7x75wxbyn"]
+
+[ext_resource type="Texture2D" uid="uid://xgava3oifsss" path="res://assets/environment/Background/back.png" id="1_2ckv8"]
+[ext_resource type="Texture2D" uid="uid://mm04taqs8u0l" path="res://assets/environment/Background/middle.png" id="2_0ctdu"]
+
+[sub_resource type="GDScript" id="GDScript_ekxnf"]
+script/source = "extends Button
+
+
+
+
+func _on_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/main_menu.tscn\")
+"
+
+[node name="Control" type="Control" unique_id=853567741]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1939260013]
+layer = -1
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer" unique_id=653220453]
+repeat_size = Vector2(1140, 0)
+autoscroll = Vector2(100, 0)
+repeat_times = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Parallax2D" unique_id=1994114994]
+offset_right = 1151.0
+offset_bottom = 649.0
+texture = ExtResource("1_2ckv8")
+
+[node name="Parallax2D2" type="Parallax2D" parent="CanvasLayer" unique_id=222504252]
+repeat_size = Vector2(586, 0)
+autoscroll = Vector2(30, 0)
+repeat_times = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Parallax2D2" unique_id=1057505604]
+offset_left = 263.0
+offset_top = 361.0
+offset_right = 849.0
+offset_bottom = 1308.0
+texture = ExtResource("2_0ctdu")
+
+[node name="Label" type="Label" parent="." unique_id=264236554]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(0.0945865, 0.41010928, 0.36698434, 1)
+theme_override_font_sizes/font_size = 128
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1150094092]
+layout_mode = 0
+offset_right = 155.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "BACK"
+flat = true
+script = SubResource("GDScript_ekxnf")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1872768680]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 277.0
+offset_right = 909.0
+offset_bottom = 470.0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=683275884]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1140516488]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "GAME BY PROPRAA"
+
+[node name="Label4" type="Label" parent="MarginContainer/HBoxContainer" unique_id=518971561]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "GODOT FOUNDATION"
+
+[node name="Label3" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1933554695]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "ART BY PIXEL FROG AND ANSIMUZ"
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

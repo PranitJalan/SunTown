@@ -113,7 +113,6 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=165989994]
-visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=126528917]
 offset_left = 759.0
