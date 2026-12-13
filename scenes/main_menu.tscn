@@ -1,9 +1,79 @@
 [gd_scene format=3 uid="uid://byvorkutvfveg"]
 
+[ext_resource type="Texture2D" uid="uid://xgava3oifsss" path="res://assets/environment/Background/back.png" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://mm04taqs8u0l" path="res://assets/environment/Background/middle.png" id="2_ekxnf"]
+
+[sub_resource type="GDScript" id="GDScript_1xuie"]
+script/source = "extends Button
+
+
+
+func _on_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/level.tscn\")
+"
+
 [node name="Control" type="Control" unique_id=1769994441]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=94845036]
+layer = -1
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer" unique_id=1051469501]
+repeat_size = Vector2(1140, 0)
+autoscroll = Vector2(100, 0)
+repeat_times = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Parallax2D" unique_id=1869577340]
+offset_right = 1151.0
+offset_bottom = 649.0
+texture = ExtResource("1_l6cm7")
+
+[node name="Parallax2D2" type="Parallax2D" parent="CanvasLayer" unique_id=612367681]
+repeat_size = Vector2(586, 0)
+autoscroll = Vector2(30, 0)
+repeat_times = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Parallax2D2" unique_id=1003510000]
+offset_left = 263.0
+offset_top = 361.0
+offset_right = 849.0
+offset_bottom = 1308.0
+texture = ExtResource("2_ekxnf")
+
+[node name="Label" type="Label" parent="." unique_id=1547871379]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 68.0
+offset_right = 1207.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(0.11372549, 0.43529412, 0.15686275, 1)
+theme_override_font_sizes/font_size = 89
+text = "SUNTOWN"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1919129337]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 293.0
+offset_right = 647.0
+offset_bottom = 446.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1036022641]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=634650851]
+custom_maximum_size = Vector2(130, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
+flat = true
+script = SubResource("GDScript_1xuie")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="MarginContainer/VBoxContainer/Button" method="_on_pressed"]
